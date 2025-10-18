@@ -1,0 +1,37 @@
+# ArchScope Configuration File
+
+# Default repositories to analyze
+repositories:
+  official:
+    url: "https://mirror.archlinux.org/"
+    description: "Official Arch Linux repository"
+  
+  loongarch_pku:
+    url: "https://mirrors.pku.edu.cn/loongarch-lcpu/"
+    description: "PKU LoongArch repository"
+  
+  loongarch_tsinghua:
+    url: "https://mirrors.tuna.tsinghua.edu.cn/loongarch-lcpu/"
+    description: "Tsinghua LoongArch repository"
+
+# Architecture priorities (for comparison)
+architecture_priority:
+  - "x86_64"      # Most complete
+  - "aarch64"     # ARM64
+  - "loongarch64" # LoongArch (target architecture)
+  - "riscv64"     # RISC-V
+  - "armv7h"      # ARM 32-bit
+  - "i686"        # x86 32-bit
+
+# Package categories to focus on (for missing package analysis)
+important_categories:
+  - "base"        # Core system packages
+  - "extra"       # Additional packages
+  - "community"   # Community packages
+  - "multilib"    # 32-bit packages for x86_64
+
+# Output settings
+output:
+  default_format: "table"  # table, json, csv
+  save_results: true
+  results_directory: "./results"
